@@ -1,5 +1,5 @@
-vim.opt_local.tabstop = 4
-vim.opt_local.shiftwidth = 4
+vim.opt_local.tabstop = 2
+vim.opt_local.shiftwidth = 2
 vim.opt_local.expandtab = true
 vim.opt_local.textwidth = 88
 vim.opt_local.conceallevel = 2
@@ -21,8 +21,5 @@ vim.pack.add({
 }, { load = true })
 
 require("peek").setup {
-  app = { "firefox", "--new-window" }
+  app = { "chromium-browser", "--new-window" }
 }
-
-vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
-vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})

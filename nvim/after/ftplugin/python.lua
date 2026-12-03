@@ -6,27 +6,34 @@ vim.opt_local.tabstop = 4
 vim.g.repl_opt = "ipython"
 -- vim.g.repl_opt = "qtconsole"
 
-vim.keymap.set("n", "<leader>pp", function()
-  require("repl").send_repl_line()
-end, { buf = 0, desc = "Send line to REPL" })
+vim.keymap.set("n", "<C-c><C-p>", function() require("repl").create_repl() end, { buf = 0 })
+vim.keymap.set("n", "<C-c><C-c>", function() require("repl").send_repl_buffer() end, { buf = 0 })
+vim.keymap.set("n", "<C-c><C-l>", function() require("repl").send_repl_line() end, { buf = 0 })
+vim.keymap.set("n", "<C-c><C-v>", function() require("repl").send_repl_selection() end, { buf = 0 })
 
-vim.keymap.set("n", "<leader>vv", function()
-  require("repl").send_repl_selection()
-end, { buf = 0, desc = "Send selection to REPL" })
-
-vim.keymap.set("x", "<leader>vv", function()
+vim.keymap.set("x", "<C-c><C-c>", function()
   vim.cmd 'exe "normal \\<Esc>"'
   require("repl").send_repl_selection()
-end, { buf = 0, desc = "Send selection to REPL" })
+end, { buf = 0 })
 
-vim.keymap.set("n", "<leader>vp", function()
-  vim.cmd 'exe "normal vipj\\<Esc>"'
-  require("repl").send_repl_selection()
-end, { buf = 0, desc = "Send region to REPL" })
+vim.keymap.set("n", "<leader><C-p>",
+  function()
+    vim.cmd 'exe "normal vipj\\<Esc>"'
+    require("repl").send_repl_selection()
+  end, { buf = 0 })
 
-vim.keymap.set("n", "<leader>pb", function()
-  require("repl").send_repl_buffer()
-end, { buf = 0, desc = "Send buffer to REPL" })
+local function get_split_direction()
+  local width = vim.api.nvim_win_get_width(0)
+  return width > 180 and 'right' or 'below'
+end
+
+vim.keymap.set("n", "<leader>cm", function()
+  require("terminal").toggle_terminal({
+    direction = get_split_direction(),
+    cmd = "uv run analysis"
+  })
+end, { buf = 0 })
+
 
 vim.keymap.set("n", "<leader>cs", "<cmd>PlotReplStart<CR>")
 vim.keymap.set("n", "<leader>cl", "<cmd>PlotReplSendLine<CR>")

@@ -11,8 +11,8 @@ opt_local.textwidth = 85
 opt_local.formatoptions:append { "tcqj" }
 opt_local.spell = true
 opt_local.complete:append { "kspell", "f" }
-g.tex_conceal = "abdmgs"
--- g.tex_conceal = "b"
+-- g.tex_conceal = "abdmgs"
+g.tex_conceal = "b"
 g.tex_flavor = "latex"
 
 map("i", "<Space>", "<Space><C-g>u", { buf = 0, desc = "Break undo sequence on space" })

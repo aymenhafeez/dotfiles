@@ -22,20 +22,21 @@ end)
 
 vim.keymap.set("n", "<M-.>", function() require("oil").toggle_hidden() end)
 
-vim.keymap.set("n", "<leader>d-", function()
-  local home = vim.fn.expand("~")
+local function directories(cwd)
   local actions = require("telescope.actions")
   local action_state = require("telescope.actions.state")
   local split_direction = vim.api.nvim_win_get_width(0) > 130 and "vsplit" or "split"
 
   require("telescope.builtin").find_files({
-    cwd = home,
-    prompt_title = "Directories",
-    prompt_prefix = "Directory> ",
-    previewer = require("telescope.previewers").vim_buffer_cat.new({ cwd = home }),
+    cwd = cwd,
+    prompt_title = cwd,
+    prompt_prefix = "> ",
+    previewer = require("telescope.previewers").vim_buffer_cat.new({ cwd = cwd }),
     find_command = {
       "fd", "--type", "d", "--hidden", "--color=never", "--max-depth", "8", "--one-file-system",
-      "--exclude", ".local", "--exclude", ".cargo", "--exclude", ".codex", "--exclude", "*cache",
+      "--exclude", ".local", "--exclude", ".cargo", "--exclude", "*cache", "--exclude", "*venv*",
+      "--exclude", ".codex", "--exclude", ".claude", "--exclude", "*Cache*", "--exclude", ".vscode",
+      "--exclude", ".positron", "--exclude", ".posit"
     },
     attach_mappings = function(prompt_bufnr)
       actions.select_default:replace(function()
@@ -46,9 +47,13 @@ vim.keymap.set("n", "<leader>d-", function()
 
         actions.close(prompt_bufnr)
         vim.cmd(split_direction)
-        require("oil").open(vim.fs.joinpath(home, selected.value))
+        require("oil").open(vim.fs.joinpath(cwd, selected.value))
       end)
       return true
     end,
   })
-end)
+end
+
+vim.keymap.set("n", "<leader>d.", function() directories(vim.fn.getcwd()) end)
+vim.keymap.set("n", "<leader>dp", function() directories("~/projects/") end)
+vim.keymap.set("n", "<leader>d-", function() directories("/home/aymen/") end)

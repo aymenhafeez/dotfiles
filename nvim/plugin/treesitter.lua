@@ -1,6 +1,6 @@
 vim.treesitter.language.register("latex", "tex")
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "python", "lua", "rust", "c", "markdown", "tex", "diff", "cpp", "css" },
+  pattern = { "python", "lua", "rust", "c", "markdown", "tex", "diff", "cpp", "css", "html" },
   callback = function(args)
     vim.treesitter.language.register("latex", "tex")
     vim.treesitter.start(args.buf)
@@ -21,7 +21,6 @@ require("utils").lazy_load("BufReadPre",
 
     require("treesitter-context").setup {
       enable = true,
-      multiwindow = true,
       on_attach = function(bufnr)
         local ft = vim.api.nvim_get_option_value("filetype", { buf = bufnr })
         return ft ~= 'help'

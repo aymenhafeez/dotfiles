@@ -1,9 +1,6 @@
 vim.keymap.set("t", "<C-[><C-[>", "<C-\\><C-n>")
 
 vim.keymap.set("t", "<C-w>", "<C-\\><C-n><C-w>")
-vim.keymap.set("t", "<C-w>", "<C-\\><C-n><C-w>")
-vim.keymap.set("t", "<C-w>", "<C-\\><C-n><C-w>")
-vim.keymap.set("t", "<C-w>", "<C-\\><C-n><C-w>")
 
 
 vim.keymap.set({ "n", "t" }, ";tt", function()
@@ -41,6 +38,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
     vim.wo.cursorline = false
     vim.wo.cursorlineopt = "number"
     vim.wo.statuscolumn = ""
+    vim.wo.spell = false
   end,
 })
 

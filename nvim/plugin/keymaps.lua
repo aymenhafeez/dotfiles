@@ -14,12 +14,10 @@ cnoremap <expr> / (getcmdtype() =~ '[/?]' && getcmdline() == '') ? "\<C-C>\<Esc>
 ]]
 
 local map = vim.keymap.set
-
-map("n", "<leader>sh", ":help <C-z>")
 map("n", "gK", "<cmd>help!<CR>")
 
-map("n", "<leader>sb", ":b <C-z>")
-map("n", "<leader>r", "<cmd>browse oldfiles<CR>")
+map("n", "j", "gj")
+map("n", "k", "gk")
 
 map("n", "<leader>so", "<cmd>source %<CR>")
 map("n", "<leader>x", "<cmd>.lua<CR>")
@@ -31,25 +29,20 @@ map({ "n", "t" }, "<M-]>", "<cmd>tabn<CR>")
 map({ "n", "t" }, "<M-[>", "<cmd>tabp<CR>")
 map("n", "<M-t>", "<cmd>tab split<CR>")
 
-map({ "n", "t" }, "<S-left>", "<C-\\><C-n><C-W>2<")
-map({ "n", "t" }, "<S-right>", "<C-\\><C-n><C-W>2>")
-map({ "n", "t" }, "<S-down>", "<C-\\><C-n><C-W>2-")
-map({ "n", "t" }, "<S-up>", "<C-\\><C-n><C-W>2+")
+map({ "n", "t" }, "<M-S-h>", "<C-\\><C-n><C-W>2<")
+map({ "n", "t" }, "<M-S-l>", "<C-\\><C-n><C-W>2>")
+map({ "n", "t" }, "<M-S-j>", "<C-\\><C-n><C-W>2-")
+map({ "n", "t" }, "<M-S-k>", "<C-\\><C-n><C-W>2+")
 
-map({ "n", "t" }, "<M-S-l>", "2zl")
-map({ "n", "t" }, "<M-S-h>", "2zh")
-
-map("n", "<C-e>", "3<C-e>")
-map("n", "<C-y>", "3<C-y>")
+map({ "n", "t" }, "<M-S-right>", "2zl")
+map({ "n", "t" }, "<M-S-left>", "2zh")
 
 map("n", "<S-Tab>", "<C-^>")
 
-map({ "i", "c", "t" }, "<C-Backspace>", "<C-w>")
--- konsole sends ^backspace as ^H
-map({ "i", "c" }, "<C-h>", "<C-w>")
-map({ "i", "c", "t" }, "<C-w>", "")
-
-map("n", ";nt", "<cmd>tabnew<CR>")
+map("i", "<C-Backspace>", "<C-S-w>")
+map("i", "<C-h>", "<C-S-w>")
+map({ "c", "t" }, "<C-Backspace>", "<C-w>")
+map({ "c", "t" }, "<C-h>", "<C-w>")
 
 -- move visual selection up and down
 map("v", "K", ":m '<-2<CR>gv=gv")
@@ -74,7 +67,7 @@ map("c", "<C-p>", function()
   else
     return "<Up>"
   end
-end, { expr = true, desc = "Previous in wildmenu or history" })
+end, { expr = true })
 
 map("c", "<C-n>", function()
   if vim.fn.wildmenumode() ~= 0 then
@@ -82,18 +75,19 @@ map("c", "<C-n>", function()
   else
     return "<Down>"
   end
-end, { expr = true, desc = "Next in wildmenu or history" })
+end, { expr = true })
 
 map("i", "<M-f>", "<C-Right>")
 map("i", "<M-b>", "<C-Left>")
+
+map("n", "<leader><C-f>", "<cmd>lua vim.lsp.buf.format()<CR>")
 
 -- toggle window zoom
 vim.keymap.set('n', '+', function()
   if vim.fn.winnr('$') == 1 then return end
 
   local prev = vim.fn.winrestcmd()
-  vim.api.nvim_win_set_width(0, 9999)
-  vim.api.nvim_win_set_height(0, 9999)
+  vim.api.nvim_win_resize(0, 9999, 9999)
 
   if vim.t.zoom_restore then
     vim.cmd(vim.t.zoom_restore)
